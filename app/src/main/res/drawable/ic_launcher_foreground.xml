@@ -1,0 +1,17 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Hoja con la esquina doblada -->
+    <path
+        android:fillColor="#F4F0E7"
+        android:pathData="M32,30 H76 V62 L62,76 H32 Z" />
+    <path
+        android:fillColor="#E1D8C6"
+        android:pathData="M76,62 L62,76 L62,62 Z" />
+    <!-- Punto de tinta -->
+    <path
+        android:fillColor="#D4532F"
+        android:pathData="M45,50 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0" />
+</vector>
