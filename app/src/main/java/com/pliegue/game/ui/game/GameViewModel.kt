@@ -7,6 +7,8 @@ import com.pliegue.game.data.Prefs
 import com.pliegue.game.data.PrefsRepository
 import com.pliegue.game.data.PuzzleRecord
 import com.pliegue.game.data.RecordResult
+import com.pliegue.game.engine.Daily
+import com.pliegue.game.engine.DailyRule
 import com.pliegue.game.engine.FoldResolution
 import com.pliegue.game.engine.GameEngine
 import com.pliegue.game.model.GameConfig
@@ -34,7 +36,9 @@ import java.time.format.DateTimeFormatter
  */
 class GameViewModel(app: Application) : AndroidViewModel(app) {
 
-    private val engine = GameEngine()
+    private val baseEngine = GameEngine()
+    /** El Reto diario usa su propia configuración, según la regla del día. */
+    private var engine = baseEngine
     private val repo = PrefsRepository(app)
 
     val config: GameConfig get() = engine.config
@@ -105,11 +109,20 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
     fun ensureStarted(aspect: Float) {
         if (_state.value != null) return
         val puzzle = nextPuzzle
-        _state.value = if (puzzle != null) {
-            engine.startPuzzle(Puzzle.levels[puzzle], puzzle)
-        } else {
-            val seed = if (nextIsDaily) todayKey().toLong() else System.nanoTime()
-            engine.start(seed, aspect, nextIsDaily)
+        _state.value = when {
+            puzzle != null -> {
+                engine = baseEngine
+                engine.startPuzzle(Puzzle.levels[puzzle], puzzle)
+            }
+            nextIsDaily -> {
+                // Misma semilla, misma proporción y misma regla para todos los teléfonos ese día.
+                engine = GameEngine(todayRule().apply(GameConfig()))
+                engine.start(todayKey().toLong(), Daily.ASPECT, daily = true)
+            }
+            else -> {
+                engine = baseEngine
+                engine.start(System.nanoTime(), aspect, daily = false)
+            }
         }
     }
 
@@ -206,5 +219,6 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
 
     companion object {
         fun todayKey(): String = LocalDate.now().format(DateTimeFormatter.BASIC_ISO_DATE)
+        fun todayRule(): DailyRule = Daily.ruleFor(LocalDate.now().toEpochDay())
     }
 }

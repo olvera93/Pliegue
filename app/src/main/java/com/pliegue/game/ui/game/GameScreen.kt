@@ -345,7 +345,9 @@ private fun Hud(state: GameState?, onPause: () -> Unit) {
     ) {
         Column(Modifier.weight(1f)) {
             Txt(formatScore(score), 44.sp, p.ink, family = Fonts.display, align = TextAlign.Start)
-            if (state?.daily == true) Txt("Reto diario", 13.sp, p.quiet, align = TextAlign.Start)
+            if (state?.daily == true) {
+                Txt("Reto diario · " + GameViewModel.todayRule().name, 13.sp, p.quiet, align = TextAlign.Start)
+            }
         }
         Txt(
             "racha " + formatMultiplier(Scoring.streakMultiplier(state?.streak ?: 0)),
@@ -398,6 +400,7 @@ private fun HintLine(state: GameState?, tutorialDone: Boolean) {
     val p = LocalPalette.current
     val hint = when {
         state == null -> ""
+        state.phase == Phase.Ready && state.daily -> "Regla de hoy: " + GameViewModel.todayRule().description.lowercase()
         state.phase == Phase.Ready -> "Agarra un borde y dobla la hoja"
         !tutorialDone && state.stageIndex == 1 && state.elapsedMs < 16_000 -> "Un doblez puede llevar varios puntos"
         !tutorialDone && state.stageIndex == 2 && state.elapsedMs < 26_000 -> "Evita las manchas"

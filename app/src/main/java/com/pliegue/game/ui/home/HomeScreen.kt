@@ -69,6 +69,8 @@ fun HomeScreen(vm: GameViewModel, onPlay: (daily: Boolean) -> Unit, onPuzzles: (
             PillButton("Jugar", onClick = { onPlay(false) }, modifier = Modifier.fillMaxWidth(0.7f))
             PillButton("Puzles", onClick = onPuzzles, modifier = Modifier.fillMaxWidth(0.7f), primary = false)
             PillButton("Reto diario", onClick = { onPlay(true) }, modifier = Modifier.fillMaxWidth(0.7f), primary = false)
+            val rule = GameViewModel.todayRule()
+            Txt("Hoy: ${rule.name} · ${rule.description.lowercase()}", 14.sp, p.quiet)
             val stars = prefs?.totalStars ?: 0
             if (stars > 0) Txt("Puzles: $stars de ${Puzzle.maxStars} estrellas", 14.sp, p.quiet)
             if (dailyBest > 0) Txt("Mejor de hoy: " + formatScore(dailyBest), 14.sp, p.quiet)
