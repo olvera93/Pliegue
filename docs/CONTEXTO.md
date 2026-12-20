@@ -1,6 +1,6 @@
 # Pliegue: contexto del proyecto
 
-Resumen de las decisiones tomadas al diseñar y construir Pliegue, para retomar el trabajo en cualquier conversación nueva o con cualquier persona. Última actualización: 20 de diciembre de 2026.
+Resumen de las decisiones tomadas al diseñar y construir Pliegue, para retomar el trabajo en cualquier conversación nueva o con cualquier persona. Última actualización: 20 de diciembre de 2026 (regla del día en el Reto diario).
 
 Documento de diseño completo (15 conceptos, evaluación, diseño de Pliegue, arquitectura y plan): https://claude.ai/artifact/289CWwKsAd187adPNFxiWZ
 
@@ -38,7 +38,18 @@ Juego Android para un solo jugador en Kotlin y Jetpack Compose. Propuesta: **un 
 | Inactividad | A los 8 s sin encajar nada, la hoja se renueva |
 
 - Las hojas se generan con un **doblez semilla**: se elige un doblez al azar y los huecos se ponen en los reflejos de los puntos, así que siempre existe una solución que los mete todos.
-- El **Reto diario** usa la fecha (AAAAMMDD) como semilla: es la misma hoja en todos los teléfonos y funciona sin conexión.
+- El **Reto diario** (`engine/Daily.kt`) usa la fecha (AAAAMMDD) como semilla y una proporción de hoja fija (1,6). Así es la misma partida en todos los teléfonos y funciona sin conexión. Durante el día se repite la misma partida, a propósito, para poder mejorar la marca.
+- Cada día cambia la **regla del día**, en un ciclo de siete:
+
+| Regla | Qué cambia |
+| --- | --- |
+| Deriva | Los huecos se mueven desde el principio |
+| Manchas | Una mancha más en cada hoja |
+| Precisión | Huecos un 20 % más pequeños |
+| Tríos | Tres puntos en cada hoja |
+| Sprint | 30 s, con las fases reescaladas |
+| Tinta fresca | Huecos un 15 % más grandes y dos o tres puntos desde el inicio |
+| Maratón | 60 s, con las fases reescaladas |
 - La primera partida hace de tutorial: dedo fantasma y tres frases.
 
 ## Modo Puzle
@@ -78,7 +89,7 @@ Juego Android para un solo jugador en Kotlin y Jetpack Compose. Propuesta: **un 
 
 ## Qué está verificado
 
-- El motor (geometría, reglas, generador, puzles) se compiló con Kotlin y sus **27 pruebas pasan**. El generador consigue siempre los puntos y manchas que pide cada fase, en menos de 0,1 ms por hoja.
+- El motor (geometría, reglas, generador, puzles) se compiló con Kotlin y sus **31 pruebas pasan**. El generador consigue siempre los puntos y manchas que pide cada fase, en menos de 0,1 ms por hoja.
 - **La interfaz no se compiló** en el entorno donde se escribió, porque no había SDK de Android: está revisada a mano. El primer paso al abrir el proyecto es compilar y corregir lo que marque Android Studio.
 
 ## Pendiente
