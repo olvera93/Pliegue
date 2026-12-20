@@ -2,6 +2,8 @@
 
 Juego Android de partidas de 45 segundos: agarras el borde de una hoja, la doblas y llevas los puntos de tinta a sus huecos. Kotlin y Jetpack Compose, sin motores de juego ni servidor.
 
+Decisiones, reglas y pendientes del proyecto: [`docs/CONTEXTO.md`](docs/CONTEXTO.md).
+
 ## Abrirlo
 
 1. Abre la carpeta `Pliegue` en Android Studio (*File > Open*).
@@ -58,3 +60,8 @@ app/src/main/java/com/pliegue/game/
 - Crea una clave de firma y genera un AAB firmado (*Build > Generate Signed App Bundle*).
 - La tipografía Inter va incluida con su licencia SIL OFL 1.1 en `licenses/`.
 - Los sonidos de `res/raw` son sintéticos y propios del proyecto.
+
+## Herramientas
+
+- `tools/niveles/`: generador y resolvedor de hojas del modo Puzle, y vista previa.
+- `tools/reel/`: genera el Reel de Instagram de 15 s.
